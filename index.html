@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091329">
+<title>Christmas Surprise | مفاجأة الكريسماس</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap');
+
+:root{
+  --navy:#071126; --navy2:#101d38; --gold:#f7cf76; --gold2:#d99c35;
+  --red:#b51f35; --cream:#fff5df; --green:#0c6848;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden; color:var(--cream);
+  font-family:"Cairo",sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 28%,rgba(36,67,105,.55),transparent 48%),
+    radial-gradient(ellipse at 85% 85%,rgba(120,35,53,.17),transparent 35%),
+    linear-gradient(145deg,#050b19 0%,#0b1831 52%,#080e20 100%);
+}
+body:before,body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+}
+body:before{
+  opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.5px);
+  background-size:83px 83px;background-position:12px 18px;
+}
+body:after{
+  background:linear-gradient(transparent 65%,rgba(4,9,19,.55));
+}
+button{font:inherit}
+.snow-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}
+.snowflake{position:absolute;top:-30px;color:#fff;opacity:.8;text-shadow:0 0 8px #fff;animation: snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.topbar{position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:10;direction:ltr}
+.music-btn,.small-pill{
+  border:1px solid rgba(247,207,118,.75);color:#ffe7ae;
+  background:rgba(8,16,34,.8);border-radius:999px;padding:10px 17px;
+  box-shadow:0 0 20px rgba(247,207,118,.12);cursor:pointer;
+  transition:.25s;backdrop-filter:blur(8px)
+}
+.music-btn:hover{background:#182744;transform:translateY(-2px)}
+.music-btn span{margin-right:7px}
+.brand{font-size:12px;letter-spacing:2px;color:#d7c18e;opacity:.8}
+.hero{text-align:center;padding:76px 16px 0;position:relative;z-index:2}
+.eyebrow{color:#e5c47f;font-size:12px;letter-spacing:4px;margin:0 0 4px}
+h1{
+  margin:0;color:var(--gold);font-family:"Great Vibes",cursive;
+  font-size:clamp(55px,9vw,105px);font-weight:400;line-height:1.05;
+  text-shadow:0 0 14px #f2bb5c88,0 0 42px #d78d2e44;
+}
+.hero p{margin:7px auto 0;color:#e9e4d7;font-size:clamp(13px,2vw,17px);line-height:1.9}
+.hero .ready{color:#f3c56b;font-weight:700}
+.stage{
+  width:min(100%,1000px);min-height:590px;margin:0 auto;position:relative;
+  display:flex;justify-content:center;align-items:flex-end;padding:0 15px 74px;
+}
+.glow-floor{
+  position:absolute;bottom:53px;left:50%;transform:translateX(-50%);
+  width:min(680px,95%);height:100px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(244,184,81,.22),rgba(255,255,255,.04) 42%,transparent 72%);
+  filter:blur(8px)
+}
+.tree-wrap{position:relative;width:390px;height:520px;max-width:90vw;z-index:2}
+.tree-shadow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:230px;height:35px;border-radius:50%;background:#020611;filter:blur(12px)}
+.trunk{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  width:54px;height:83px;border-radius:8px 8px 3px 3px;
+  background:linear-gradient(90deg,#4d281b,#a86638 45%,#5b301e);
+  box-shadow:inset 8px 0 8px #ffffff18,5px 4px 10px #0008
+}
+.tree-tier{
+  position:absolute;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;
+  border-bottom:var(--h) solid #08724e;filter:drop-shadow(0 7px 5px #020a10);
+}
+.tier1{--w:102px;--h:165px;bottom:270px;border-bottom-color:#0b7953}
+.tier2{--w:145px;--h:195px;bottom:168px;border-bottom-color:#096b49}
+.tier3{--w:190px;--h:225px;bottom:48px;border-bottom-color:#07583f}
+.tree-tier:after{
+ content:"";position:absolute;left:calc(var(--w) * -1 + 13px);top:calc(var(--h) - 24px);
+ width:calc(var(--w) * 2 - 26px);height:20px;border-radius:50%;
+ background:linear-gradient(90deg,#03452f,#159365,#03452f);opacity:.8
+}
+.star{
+ position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);
+ border:0;background:transparent;color:#ffe18a;font-size:65px;cursor:pointer;
+ filter:drop-shadow(0 0 9px #ffd35c);animation:starPulse 1.7s ease-in-out infinite alternate;
+ transition:.25s
+}
+.star:hover{transform:translateX(-50%) scale(1.13)}
+@keyframes starPulse{to{filter:drop-shadow(0 0 24px #ffe28a);}}
+.garland{
+ position:absolute;z-index:4;left:50%;transform:translateX(-50%);
+ width:280px;height:280px;top:128px;border:3px dotted transparent;border-bottom-color:#d7a64d;
+ border-radius:50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+ opacity:.7;pointer-events:none
+}
+.bulb{
+ position:absolute;z-index:5;width:9px;height:9px;border-radius:50%;
+ background:#ffe18a;box-shadow:0 0 11px 3px #ffd45a;animation:blink 1.2s infinite alternate
+}
+.bulb:nth-child(3n){background:#ff6471;box-shadow:0 0 11px 3px #ff4356;animation-delay:.4s}
+.bulb:nth-child(4n){background:#d9f6ff;box-shadow:0 0 11px 3px #d9f6ff;animation-delay:.8s}
+@keyframes blink{from{opacity:.45;transform:scale(.75)}to{opacity:1;transform:scale(1.25)}}
+.ornament{position:absolute;z-index:5;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff8,#d62d43 35%,#761326 100%);box-shadow:2px 4px 7px #0018}
+.ornament.gold{background:radial-gradient(circle at 30% 25%,#fff8,#f8ce70 38%,#9c5c12 100%)}
+.gift{
+ position:absolute;z-index:7;width:76px;height:65px;border:0;border-radius:5px;
+ cursor:pointer;filter:drop-shadow(0 9px 7px #0008);transition:transform .28s,filter .28s;
+ animation:giftFloat 3s ease-in-out infinite;transform-origin:center bottom
+}
+.gift:hover{transform:translateY(-9px) rotate(-3deg) scale(1.08);filter:drop-shadow(0 0 15px #f5c76a)}
+.gift:before{content:"";position:absolute;left:0;right:0;top:0;height:15px;background:#ffffff20;border-radius:5px 5px 0 0}
+.gift:after{content:"";position:absolute;left:calc(50% - 5px);top:0;width:10px;height:100%;background:linear-gradient(90deg,#f9dc91,#fff0b5,#d49a37)}
+.gift .lid{position:absolute;z-index:2;left:-5px;right:-5px;top:-9px;height:14px;border-radius:4px;background:linear-gradient(#ffdf8e,#bd8129);box-shadow:0 2px 3px #0005}
+.gift .bow{position:absolute;z-index:3;top:-22px;left:50%;transform:translateX(-50%);font-size:25px;color:#ffe5a3;text-shadow:0 2px 4px #0008}
+.gift .num{position:absolute;z-index:4;inset:14px 0 0;display:grid;place-items:center;color:#fff8e8;font-weight:800;font-size:20px;text-shadow:0 2px 4px #0008}
+.gift.red{background:linear-gradient(110deg,#7f1427,#d93448 48%,#8d1429)}
+.gift.gold{background:linear-gradient(110deg,#9a6019,#eab64d 48%,#a86b1d)}
+.gift.ivory{background:linear-gradient(110deg,#d7c8a6,#fff1d1 48%,#bda77e)}
+.gift.ivory .num{color:#8a2630}
+.gift.g1{left:30px;bottom:125px;animation-delay:.2s}
+.gift.g2{right:25px;bottom:150px;animation-delay:.8s}
+.gift.g3{left:50%;transform:translateX(-50%);bottom:42px;animation-delay:1.1s}
+.gift.g4{left:85px;bottom:20px;animation-delay:1.5s}
+.gift.g5{right:75px;bottom:28px;animation-delay:.5s}
+@keyframes giftFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.gift.opened{filter:grayscale(.45) brightness(.7);animation:none}
+.gift.opened .num:after{content:" ✓";color:#b8f1c8}
+.snowbank{
+ position:absolute;bottom:36px;left:50%;transform:translateX(-50%);width:min(700px,98%);
+ height:40px;border-radius:50% 50% 0 0;background:linear-gradient(#fff,#d8e4ef);
+ box-shadow:0 -8px 25px #fff5;z-index:1
+}
+.counter{
+ position:relative;z-index:9;margin:-65px auto 35px;width:max-content;max-width:90%;
+ padding:10px 22px;border:1px solid #e7bd68;border-radius:40px;
+ background:linear-gradient(110deg,#080e1d,#1b2942);box-shadow:0 0 25px #d7a44c25;
+ color:#ffe2a0;font-weight:700;font-size:14px
+}
+.counter strong{color:white}
+.hint{text-align:center;color:#c9d4e6;font-size:12px;padding:0 15px 35px}
+.modal{
+ display:none;position:fixed;inset:0;z-index:30;background:rgba(1,5,14,.82);
+ backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{
+ position:relative;width:min(100%,470px);max-height:88vh;overflow:auto;
+ padding:30px 25px 24px;text-align:center;border:1px solid #dcb45f;
+ border-radius:24px;background:radial-gradient(circle at top,#273c5e,#101b32 70%);
+ box-shadow:0 20px 70px #000b,0 0 30px #e2b85a22;animation:pop .35s ease
+}
+@keyframes pop{from{transform:translateY(18px) scale(.92)}to{transform:translateY(0) scale(1)}}
+.modal-card h2{color:#ffda8a;margin:5px 0 12px;font-size:23px}
+.modal-card p{line-height:2;color:#f8edda;white-space:pre-line}
+.modal-emoji{font-size:42px}
+.close{
+ border:1px solid #f0ca7a;background:linear-gradient(110deg,#e7b653,#ffe3a0);
+ color:#30200c;padding:10px 23px;border-radius:30px;cursor:pointer;font-weight:800;margin-top:12px
+}
+.media-placeholder{
+ padding:24px 12px;border:1px dashed #d9b66e;border-radius:15px;color:#e9d6ac;background:#ffffff08;margin:12px 0
+}
+.modal-card img,.modal-card video{width:100%;border-radius:13px;margin-top:12px}
+.modal-card audio{width:100%;margin-top:12px}
+.secret-ticket{
+ border:1px dashed #f6d17e;border-radius:15px;margin-top:15px;padding:18px;
+ background:linear-gradient(135deg,#7b1b2c,#2a1c30);color:#ffe7b0
+}
+.secret-ticket .ticket-icon{font-size:42px}
+footer{text-align:center;color:#a9b8d0;font-size:11px;padding:10px 15px 25px}
+@media(max-width:600px){
+ .topbar{top:10px;left:10px;right:10px}.music-btn{padding:8px 12px;font-size:12px}.brand{font-size:9px}
+ .hero{padding-top:76px}.eyebrow{font-size:10px;letter-spacing:3px}
+ .stage{min-height:510px;padding-bottom:60px}
+ .tree-wrap{height:450px;transform:scale(.86);transform-origin:bottom center;margin-bottom:-4px}
+ .gift{width:65px;height:56px}
+ .gift.g1{left:8px;bottom:117px}.gift.g2{right:5px;bottom:142px}
+ .gift.g4{left:48px;bottom:17px}.gift.g5{right:40px;bottom:23px}
+ .counter{margin-top:-56px;font-size:12px;padding:9px 16px}
+ .modal-card{padding:24px 18px 20px}
+}
+@media(max-width:370px){
+ .tree-wrap{transform:scale(.76);margin-bottom:-30px}
+ .stage{min-height:475px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="music-btn" id="musicBtn" type="button" aria-label="تشغيل الموسيقى">♫ <span>تشغيل الموسيقى</span></button>
+  <div class="brand">A LITTLE MAGIC FOR YOU ✦</div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">A SPECIAL SURPRISE</p>
+    <h1>Merry Christmas <span style="font-family:Cairo,sans-serif;font-size:.48em">♡</span></h1>
+    <p>خمس هدايا مستنياك تحت الشجرة...</p>
+    <p class="ready">جاهز تكتشف مفاجآتك؟ ❤️</p>
+  </section>
+
+  <section class="stage" aria-label="شجرة الكريسماس والهدايا">
+    <div class="glow-floor"></div>
+    <div class="tree-wrap">
+      <button class="star" id="secretStar" type="button" aria-label="الهدية السرية">★</button>
+      <div class="tree-tier tier1"></div>
+      <div class="tree-tier tier2"></div>
+      <div class="tree-tier tier3"></div>
+      <div class="trunk"></div>
+      <div class="garland"></div>
+
+      <div class="bulb" style="top:165px;left:105px"></div>
+      <div class="bulb" style="top:195px;right:105px"></div>
+      <div class="bulb" style="top:240px;left:75px"></div>
+      <div class="bulb" style="top:260px;right:78px"></div>
+      <div class="bulb" style="top:315px;left:48px"></div>
+      <div class="bulb" style="top:335px;right:50px"></div>
+      <div class="bulb" style="top:380px;left:130px"></div>
+      <div class="bulb" style="top:395px;right:125px"></div>
+
+      <div class="ornament" style="top:175px;left:175px"></div>
+      <div class="ornament gold" style="top:235px;left:110px"></div>
+      <div class="ornament" style="top:270px;right:105px"></div>
+      <div class="ornament gold" style="top:320px;left:190px"></div>
+      <div class="ornament" style="top:365px;right:165px"></div>
+
+      <button class="gift red g1" data-gift="0" aria-label="افتح الهدية الأولى"><span class="lid"></span><span class="bow">♛</span><span class="num">1</span></button>
+      <button class="gift gold g2" data-gift="1" aria-label="افتح الهدية الثانية"><span class="lid"></span><span class="bow">♛</span><span class="num">2</span></button>
+      <button class="gift ivory g3" data-gift="2" aria-label="افتح الهدية الثالثة"><span class="lid"></span><span class="bow">♛</span><span class="num">3</span></button>
+      <button class="gift gold g4" data-gift="3" aria-label="افتح الهدية الرابعة"><span class="lid"></span><span class="bow">♛</span><span class="num">4</span></button>
+      <button class="gift red g5" data-gift="4" aria-label="افتح الهدية الخامسة"><span class="lid"></span><span class="bow">♛</span><span class="num">5</span></button>
+      <div class="tree-shadow"></div>
+    </div>
+    <div class="snowbank"></div>
+  </section>
+
+  <div class="counter" id="counter">🎁 فتحنا <strong>0</strong> من 5 هدايا <span>❤️</span></div>
+  <p class="hint">اضغط على أي صندوق عشان تكتشف اللي جواه ✨</p>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-emoji" id="modalEmoji">🎁</div>
+    <h2 id="modalTitle">مفاجأة ليك</h2>
+    <div id="modalBody"></div>
+    <button class="close" id="closeModal" type="button">نرجع للشجرة ❤️</button>
+  </div>
+</div>
+
+<footer>Made with love, just for you ✦</footer>
+
+<!-- ضعي ملفي فيديو باسم our-video.mp4 و our-video-2.mp4، وملف الصورة our-photo.jpg، والموسيقى music.mp3 بجوار index.html -->
+<audio id="backgroundMusic" loop preload="none" src="music.mp3"></audio>
+
+<script>
+// ✨ عدّلي نصوص الهدايا من هنا، واكتبي رسائلك الحقيقية مكان الأمثلة.
+const gifts = [
+  {
+    emoji: "🎬",
+    title: "أول مفاجأة.. ذكرى متحركة",
+    body: `<p>أول هدية فيها شوية من حكايتنا.. وكل ما أشوفها أفتكر قد إيه نفسي نعيش ذكريات أحلى وأحلى سوا ❤️</p>
+           <div class="media-placeholder">🎥 ضعي الفيديو الأول باسم <b>our-video.mp4</b> بجوار ملف الصفحة.</div>
+           <video controls preload="metadata"><source src="our-video.mp4" type="video/mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+           <p>ويا رب دي تبقى مجرد بداية لكل ذكرياتنا الجاية. ❤️</p>`
+  },
+  {
+    emoji: "📸",
+    title: "ذكرى مش هنساها",
+    body: `<p>في صور كتير حلوة، بس الصورة دي ليها مكانة مختلفة عندي ❤️</p>
+           <img src="our-photo.jpg" alt="صورتنا وذكرياتنا" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=media-placeholder>📷 ضعي صورتكما باسم <b>our-photo.jpg</b> بجوار ملف الصفحة.</div>')">
+           <p>التاريخ: 7يناير 2026</p>`
+  },
+  {
+    emoji: "💌",
+    title: "رسالة من قلبي",
+    body: `<p>كل سنة وإنت حبيبي وأقرب حد لقلبي ❤️
+
+أنا مش عايزة منك سنة مثالية، أنا عايزة سنين كتير نعيشها سوا؛ نضحك، ونتخانق على حاجات تافهة، ونصالح بعض، ونفضل نختار بعض كل يوم.
+
+نفسي كل خطوة جاية تقرّبنا من حلمنا، ومن اليوم اللي نبقى فيه في بيت واحد ونفتكر كل الحكايات دي ونضحك عليها.
+
+وجودك في حياتي مش تفصيلة عابرة.. إنت جزء من أحلام كتير نفسي أعيشها معاك.
+
+Merry Christmas يا حبيبي، ويا رب كل أعيادنا الجاية تكون وإحنا جنب بعض. ✨</p>`
+  },
+  {
+    emoji: "❤️",
+    title: "خمس حاجات بحبها فيك",
+    body: `<p>١. ضحكتك.. حتى لو بتستفزني أحيانًا 😂
+٢. طريقتك اللي بتخليني أحس إني مميزة عندك.
+٣. إنك بتستحمل جناني وأسئلتي الكتير.
+٤. تفاصيلك الصغيرة اللي يمكن إنت مش واخد بالك إني بحبها.
+٥. إنك الشخص اللي نفسي أحكيله كل حاجة.
+
+وبالمناسبة، أنا بوعدك أفضل أحبك وأدلعك.. وأفضل أنكد عليك شوية، عشان ما تحسش إن الحياة بقت مملة 😂❤️</p>`
+  },
+  {
+    emoji: "🎥",
+    title: "فيديو تاني.. وكلام من قلبي",
+    body: `<p>الفيديو ده ليك إنت.. عشان أقولك حاجة نفسي تفضل فاكرها دايمًا ❤️</p>
+           <div class="media-placeholder">🎬 ضعي الفيديو الثاني باسم <b>our-video-2.mp4</b> بجوار ملف الصفحة.</div>
+           <video controls preload="metadata"><source src="our-video-2.mp4" type="video/mp4">المتصفح لا يدعم تشغيل الفيديو.</video>
+           <p>بحبك.. ومستنية نكمّل حكايتنا سوا. ❤️</p>`
+  }
+];
+
+const opened = new Set();
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+const modalEmoji = document.getElementById("modalEmoji");
+const counter = document.getElementById("counter");
+
+function showModal(emoji, title, body) {
+  modalEmoji.textContent = emoji;
+  modalTitle.textContent = title;
+  modalBody.innerHTML = body;
+  modal.classList.add("show");
+  document.getElementById("closeModal").focus();
+}
+function closeModal() {
+  modal.classList.remove("show");
+}
+document.getElementById("closeModal").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+document.querySelectorAll(".gift").forEach(button => {
+  button.addEventListener("click", () => {
+    const index = Number(button.dataset.gift);
+    const gift = gifts[index];
+    opened.add(index);
+    button.classList.add("opened");
+    counter.innerHTML = `🎁 فتحنا <strong>${opened.size}</strong> من 5 هدايا <span>❤️</span>`;
+    showModal(gift.emoji, gift.title, gift.body);
+  });
+});
+
+document.getElementById("secretStar").addEventListener("click", () => {
+  if (opened.size < gifts.length) {
+    showModal("⭐", "لسه فيه سر مستنيك!", `<p>افتح الهدايا الخمسة الأول، وبعدها ارجع للنجمة ✨</p><p>المتبقي: ${gifts.length - opened.size} هدايا 🎁</p>`);
+    return;
+  }
+  showModal("💝", "الهدية الأخيرة.. والأغلى", `
+    <div class="secret-ticket">
+      <div class="ticket-icon">🎟️</div>
+      <h2>قسيمة يوم مميز ❤️</h2>
+      <p>وعد مني إني أفضل جنبك، وأختارك كل يوم، وما أسيبش إيدك وقت ما الدنيا تصعب علينا. ❤️</p>
+      <p>ووعد كمان إننا نفضل نحلم باليوم اللي نتجوز فيه ونبني بيتنا وحكايتنا سوا.. وأفضل أنكد عليك وأرخم عليك طول العمر، بس بحب 😂💍</p>
+      <p>دي مش مجرد أمنية سنة جديدة.. دي أمنية عمر كامل معاك. ✨</p>
+    </div>
+    <p>أجمل هدية عندي هي وجودك.</p>`);
+});
+
+// تساقط الثلج
+const snowLayer = document.getElementById("snowLayer");
+for (let i = 0; i < 55; i++) {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+  flake.textContent = Math.random() > .45 ? "❄" : "·";
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = (7 + Math.random() * 13) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 13) + "s";
+  flake.style.animationDelay = (-Math.random() * 18) + "s";
+  flake.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+  snowLayer.appendChild(flake);
+}
+
+// تشغيل الموسيقى بعد ضغطة المستخدم (المتصفحات تمنع التشغيل التلقائي).
+const music = document.getElementById("backgroundMusic");
+const musicBtn = document.getElementById("musicBtn");
+musicBtn.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.innerHTML = "♫ <span>إيقاف الموسيقى</span>";
+    } catch {
+      showModal("🎵", "الموسيقى مش جاهزة", "<p>ضيفي ملف موسيقى باسم <b>music.mp3</b> في نفس مجلد الصفحة، وبعدها جرّبي تاني.</p>");
+    }
+  } else {
+    music.pause();
+    musicBtn.innerHTML = "♫ <span>تشغيل الموسيقى</span>";
+  }
+});
+</script>
+</body>
+</html>
